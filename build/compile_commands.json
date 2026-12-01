@@ -10,5 +10,17 @@
   "command": "/usr/bin/cc  -I/home/adnan/OpenGl/Aquarium-OpenGl/include -g -o CMakeFiles/Aquarium-OpenGl.dir/src/glad.c.o -c /home/adnan/OpenGl/Aquarium-OpenGl/src/glad.c",
   "file": "/home/adnan/OpenGl/Aquarium-OpenGl/src/glad.c",
   "output": "CMakeFiles/Aquarium-OpenGl.dir/src/glad.c.o"
+},
+{
+  "directory": "/home/adnan/OpenGl/Aquarium-OpenGl/build",
+  "command": "/usr/bin/c++  -I/home/adnan/OpenGl/Aquarium-OpenGl/include -g -o CMakeFiles/Aquarium-OpenGl.dir/src/aquarium.cpp.o -c /home/adnan/OpenGl/Aquarium-OpenGl/src/aquarium.cpp",
+  "file": "/home/adnan/OpenGl/Aquarium-OpenGl/src/aquarium.cpp",
+  "output": "CMakeFiles/Aquarium-OpenGl.dir/src/aquarium.cpp.o"
+},
+{
+  "directory": "/home/adnan/OpenGl/Aquarium-OpenGl/build",
+  "command": "/usr/bin/c++  -I/home/adnan/OpenGl/Aquarium-OpenGl/include -g -o CMakeFiles/Aquarium-OpenGl.dir/src/poisson.cpp.o -c /home/adnan/OpenGl/Aquarium-OpenGl/src/poisson.cpp",
+  "file": "/home/adnan/OpenGl/Aquarium-OpenGl/src/poisson.cpp",
+  "output": "CMakeFiles/Aquarium-OpenGl.dir/src/poisson.cpp.o"
 }
 ]

@@ -85,12 +85,12 @@ clean: CMakeFiles/Aquarium-OpenGl.dir/clean
 CMakeFiles/Aquarium-OpenGl.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Aquarium-OpenGl.dir/build.make CMakeFiles/Aquarium-OpenGl.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Aquarium-OpenGl.dir/build.make CMakeFiles/Aquarium-OpenGl.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/adnan/OpenGl/Aquarium-OpenGl/build/CMakeFiles --progress-num=1,2,3 "Built target Aquarium-OpenGl"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/adnan/OpenGl/Aquarium-OpenGl/build/CMakeFiles --progress-num=1,2,3,4,5 "Built target Aquarium-OpenGl"
 .PHONY : CMakeFiles/Aquarium-OpenGl.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/Aquarium-OpenGl.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/adnan/OpenGl/Aquarium-OpenGl/build/CMakeFiles 3
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/adnan/OpenGl/Aquarium-OpenGl/build/CMakeFiles 5
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/Aquarium-OpenGl.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/adnan/OpenGl/Aquarium-OpenGl/build/CMakeFiles 0
 .PHONY : CMakeFiles/Aquarium-OpenGl.dir/rule
@@ -102,7 +102,7 @@ Aquarium-OpenGl: CMakeFiles/Aquarium-OpenGl.dir/rule
 # codegen rule for target.
 CMakeFiles/Aquarium-OpenGl.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Aquarium-OpenGl.dir/build.make CMakeFiles/Aquarium-OpenGl.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/adnan/OpenGl/Aquarium-OpenGl/build/CMakeFiles --progress-num=1,2,3 "Finished codegen for target Aquarium-OpenGl"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/adnan/OpenGl/Aquarium-OpenGl/build/CMakeFiles --progress-num=1,2,3,4,5 "Finished codegen for target Aquarium-OpenGl"
 .PHONY : CMakeFiles/Aquarium-OpenGl.dir/codegen
 
 # clean rule for target.
