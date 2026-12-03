@@ -1,3 +1,0 @@
-/home/adnan/OpenGl/Aquarium-OpenGl/build/CMakeFiles/Aquarium-OpenGl.dir
-/home/adnan/OpenGl/Aquarium-OpenGl/build/CMakeFiles/edit_cache.dir
-/home/adnan/OpenGl/Aquarium-OpenGl/build/CMakeFiles/rebuild_cache.dir

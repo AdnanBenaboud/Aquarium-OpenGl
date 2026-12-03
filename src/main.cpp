@@ -80,7 +80,7 @@ float dernierX = 400, dernierY = 300;
 bool premiereSouris = true;
 bool bouton_enfonce = false;
 bool modeSuivi = false;
-int indexSuivi = 0;
+int idSuivi = -1;   // identifiant du poisson suivi (stable même si des poissons sont mangés)
 
 void mouse_button_callback(GLFWwindow*, int bouton, int action, int) {
     if (bouton == GLFW_MOUSE_BUTTON_LEFT) {
@@ -278,7 +278,7 @@ int main() {
     GLint locMVP = glGetUniformLocation(shader, "MVP");
     GLint locCouleur = glGetUniformLocation(shader, "couleur");
 
-    Aquarium aquarium(20, glm::vec3(100, 60, 50));
+    Aquarium aquarium(20, glm::vec3(100, 60, 50), 3);   // 20 poissons, 3 prédateurs
     int nbSommetsMurs = 0;
     GLuint vaoMurs = creerMurs(aquarium.get_dimensions(), nbSommetsMurs);
 
@@ -290,7 +290,8 @@ int main() {
     GLuint texEau = chargerTexture("textures/eau.jpg", true);
     GLuint vaoEau = creerPlanEau(aquarium.get_dimensions());
 
-    GLuint texPoisson = chargerTexture("poisson/texture_poisson.png", true);
+    GLuint texPoisson = chargerTexture("textures/texture_poisson.png", true);
+    GLuint texPredateur = chargerTexture("textures/texture_predateur.png", true);
     int nbSommetsPoisson = 0;
     GLuint vaoPoisson = creerPoisson(nbSommetsPoisson);
 
@@ -317,10 +318,10 @@ int main() {
         bool ctrl = glfwGetKey(window, GLFW_KEY_LEFT_CONTROL) == GLFW_PRESS
                  || glfwGetKey(window, GLFW_KEY_RIGHT_CONTROL) == GLFW_PRESS;
         if (ctrl && !ctrlAvant) {
-            size_t n = aquarium.get_poissons().size();
-            if (n > 0) {
+            std::vector<Poisson> liste = aquarium.get_poissons();
+            if (!liste.empty()) {
                 modeSuivi = !modeSuivi;
-                if (modeSuivi) indexSuivi = std::rand() % n;   // poisson au hasard
+                if (modeSuivi) idSuivi = liste[std::rand() % liste.size()].get_id();   // poisson au hasard
             } else {
                 modeSuivi = false;
             }
@@ -342,11 +343,23 @@ int main() {
         glm::mat4 proj = glm::perspective(glm::radians(60.f), (float)w / (float)h, 0.1f, 500.f);
 
         std::vector<Poisson> poissons = aquarium.get_poissons();
+        std::vector<Predateur> predateurs = aquarium.get_predateurs();
+
+        // Recherche du poisson suivi : s'il a été mangé, on revient en caméra libre
+        Poisson* suivi = nullptr;
+        if (modeSuivi) {
+            for (Poisson& p : poissons)
+                if (p.get_id() == idSuivi) { suivi = &p; break; }
+            if (!suivi) {
+                std::cout << "Le poisson suivi a été mangé ! Retour en caméra libre." << std::endl;
+                modeSuivi = false;
+            }
+        }
 
         // Vue : caméra libre, ou caméra attachée au poisson suivi
         glm::mat4 vue = camera.vue();
-        if (modeSuivi && !poissons.empty()) {
-            Poisson& cible = poissons[indexSuivi % poissons.size()];
+        if (suivi) {
+            Poisson& cible = *suivi;
             glm::vec3 pos = cible.get_position();
             glm::vec3 dir = cible.get_vitesse();
             glm::vec3 haut(0, 1, 0);
@@ -362,11 +375,20 @@ int main() {
         glActiveTexture(GL_TEXTURE0);
         glBindTexture(GL_TEXTURE_2D, texPoisson);
         glBindVertexArray(vaoPoisson);
-        for (size_t i = 0; i < poissons.size(); i++) {
-            if (modeSuivi && (int)i == indexSuivi) continue;   // on ne dessine pas son propre poisson
-            Poisson& p = poissons[i];
+        for (Poisson& p : poissons) {
+            if (suivi && p.get_id() == idSuivi) continue;   // on ne dessine pas son propre poisson
             glm::mat4 modele = glm::translate(glm::mat4(1.f), p.get_position())
                              * matriceOrientation(p.get_vitesse());
+            glUniformMatrix4fv(locMVPTex, 1, GL_FALSE, glm::value_ptr(PV * modele));
+            glDrawArrays(GL_TRIANGLES, 0, nbSommetsPoisson);
+        }
+
+        // Prédateurs : même modèle, autre texture, un peu plus gros
+        glBindTexture(GL_TEXTURE_2D, texPredateur);
+        for (Predateur& p : predateurs) {
+            glm::mat4 modele = glm::translate(glm::mat4(1.f), p.get_position())
+                             * matriceOrientation(p.get_vitesse())
+                             * glm::scale(glm::mat4(1.f), glm::vec3(1.6f));
             glUniformMatrix4fv(locMVPTex, 1, GL_FALSE, glm::value_ptr(PV * modele));
             glDrawArrays(GL_TRIANGLES, 0, nbSommetsPoisson);
         }

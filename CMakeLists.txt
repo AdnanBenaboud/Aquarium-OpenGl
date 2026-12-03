@@ -4,7 +4,7 @@ project(Aquarium-OpenGl VERSION 0.1.0 LANGUAGES C CXX)
 find_package(OpenGL REQUIRED)
 find_package(glfw3 REQUIRED)
 
-add_executable(Aquarium-OpenGl src/main.cpp src/glad.c src/aquarium.cpp src/poisson.cpp)
+add_executable(Aquarium-OpenGl src/main.cpp src/glad.c src/aquarium.cpp src/poisson.cpp src/predateur.cpp)
 
 target_include_directories(Aquarium-OpenGl PRIVATE include)
 

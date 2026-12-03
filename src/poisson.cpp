@@ -2,7 +2,7 @@
 #include "glm/ext/vector_common.hpp"
 #include "iostream"
 
-Poisson::Poisson(glm::vec3 position, glm::vec3 vitesse):position(position), vitesse(vitesse) {
+Poisson::Poisson(glm::vec3 position, glm::vec3 vitesse):position(position), vitesse(vitesse), id(compteur_id++) {
 
 }
 
@@ -104,4 +104,8 @@ glm::vec3 Poisson::get_position(){
 
 glm::vec3 Poisson::get_vitesse(){
     return this->vitesse;
+}
+
+int Poisson::get_id(){
+    return this->id;
 }
